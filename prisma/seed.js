@@ -88,3 +88,38 @@ main()
   .finally(async () => {
     await prisma.$disconnect();
   });
+
+    // Create library spaces without duplicates
+  const spaces = [
+    {
+      name: 'Study Room 1',
+      description: 'Quiet study room',
+      capacity: 4,
+    },
+    {
+      name: 'Study Room 2',
+      description: 'Quiet study room',
+      capacity: 4,
+    },
+    {
+      name: 'Computer Lab',
+      description: 'Library computer workspace',
+      capacity: 20,
+    },
+    {
+      name: 'Meeting Room',
+      description: 'Group meetings and discussions',
+      capacity: 10,
+    },
+  ];
+
+  for (const space of spaces) {
+    await prisma.space.upsert({
+      where: { name: space.name },
+      update: {
+        description: space.description,
+        capacity: space.capacity,
+      },
+      create: space,
+    });
+  }
